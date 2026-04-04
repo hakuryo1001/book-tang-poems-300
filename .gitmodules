@@ -4,3 +4,6 @@
 [submodule "submodules/latex-movie-script"]
 	path = submodules/latex-movie-script
 	url = https://github.com/hakuryo1001/latex-movie-script
+[submodule "submodules/latex-jyutzi"]
+	path = submodules/latex-jyutzi
+	url = git@github.com:hakuryo1001/latex-jyutzi.git
