@@ -1,2 +1,15 @@
 \input{submodules/latex-ideographic-description-character/styles/idc.tex}
 
+\input{submodules/latex-ideographic-description-character/styles/katakana-stacking.tex}
+
+% Override submodule \jtb (katakana-stacking.tex): top slot in Jyutcitzi (\jcz) for PUA glyphs;
+% keep the same vertical metrics as katakana-stacking so cover \jtb{…}{々} stays consistent.
+% \jcz is defined in preamble/fonts-and-ruby.tex (loaded before this file).
+\renewcommand{\jtb}[2]{%
+  \scalebox{2}[1]{%
+    \ooalign{%
+      \hfil\raisebox{0.45em}{\jcz{\scalebox{0.65}{#1}}}\hfil\cr
+      \hfil\raisebox{-0.1em}{\text{\scalebox{0.65}{#2}}}\hfil\cr
+    }%
+  }%
+}
