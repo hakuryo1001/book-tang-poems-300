@@ -1,15 +1,23 @@
 \input{submodules/latex-ideographic-description-character/styles/idc.tex}
 
-\input{submodules/latex-ideographic-description-character/styles/katakana-stacking.tex}
+% Defines base \jtb (and \jlr, \jin). If the file is missing, define fallback before \renewcommand.
+\InputIfFileExists{submodules/latex-ideographic-description-character/styles/katakana-stacking.tex}{}{%
+  \newcommand{\jtb}[2]{%
+    \scalebox{2}[1]{%
+      \ooalign{%
+        \hfil\raisebox{0.45em}{\scalebox{0.65}{#1}}\hfil\cr
+        \hfil\raisebox{-0.1em}{\scalebox{0.65}{#2}}\hfil\cr
+      }%
+    }%
+  }%
+}
 
-% Override submodule \jtb (katakana-stacking.tex): top slot in Jyutcitzi (\jcz) for PUA glyphs;
-% keep the same vertical metrics as katakana-stacking so cover \jtb{…}{々} stays consistent.
-% \jcz is defined in preamble/fonts-and-ruby.tex (loaded before this file).
+% Jyutcitzi top slot (\jcz) for PUA glyphs; \mbox avoids \text in footnote contexts.
 \renewcommand{\jtb}[2]{%
   \scalebox{2}[1]{%
     \ooalign{%
       \hfil\raisebox{0.45em}{\jcz{\scalebox{0.65}{#1}}}\hfil\cr
-      \hfil\raisebox{-0.1em}{\text{\scalebox{0.65}{#2}}}\hfil\cr
+      \hfil\raisebox{-0.1em}{\mbox{\scalebox{0.65}{#2}}}\hfil\cr
     }%
   }%
 }
