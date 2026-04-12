@@ -1,0 +1,46 @@
+% Tang anthology: one block per poem (ruby + Jyutcitzi in CSV-generated body).
+% Used by generated chapters/1-poems.tex
+% Poem blocks use ~1.3× the document body size (10pt → 13pt scale) for readability on A5.
+
+% Second argument of \ruby is Jyutcitzi PUA: render with \jcz inside the ruby size.
+\makeatletter
+\@ifundefined{origRuby}{}{%
+  \renewcommand{\ruby}[2]{\origRuby{#1}{{\rubyfont\jcz{#2}}}}%
+}
+\makeatother
+
+% ~30% larger than default 10pt ruby glosses (was 7pt in fonts-and-ruby).
+\newcommand{\tangpoemrubyfont}{\fontsize{9.1}{11}\selectfont}
+
+\newcommand{\tangpoemheading}[4]{%
+  \par\addvspace{3.25em}%
+  \begingroup
+  \fontsize{13}{19.5}\selectfont
+  \let\rubyfont\tangpoemrubyfont
+  \nopagebreak
+  {\centering\fontsize{17}{20}\selectfont\bfseries #1\par}%
+  \nopagebreak
+  \vspace{0.35em}%
+  {\centering\fontsize{15.6}{19}\selectfont\bfseries #3\par}%
+  \nopagebreak
+  {\centering\fontsize{13}{17}\selectfont #2\quad{\fontsize{11.7}{14}\selectfont\textit{#4}}\par}%
+  \nopagebreak
+  \vspace{0.35em}%
+  \endgroup
+}
+
+% Body: centred lines; tight gap under this poem’s title (see heading above).
+% Large gap before the *next* poem remains: \addvspace after body + \addvspace in next heading.
+\newcommand{\tangpoembody}[1]{%
+  \begingroup
+  \fontsize{13}{20}\selectfont
+  \let\rubyfont\tangpoemrubyfont
+  \setlength{\parskip}{0.55em}%
+  \setlength{\topsep}{0pt}%
+  \setlength{\partopsep}{0pt}%
+  \begin{center}%
+  #1%
+  \end{center}%
+  \par\addvspace{2.75em}%
+  \endgroup
+}
