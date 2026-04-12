@@ -66,9 +66,8 @@ def emit_chapter(rows: list[tuple[str, str, str, str, str]], out: Path) -> None:
         title_e = latex_escape_percent_hash_amp(title)
         genre_e = latex_escape_percent_hash_amp(genre)
         body_e = latex_escape_percent_hash_amp(body)
-        lines_tex = "\n".join(
-            rf"\noindent {line}\par" for line in split_poem_body_lines(body_e)
-        )
+        # \centering in \tangpoembody makes \noindent redundant; one \par per clause line.
+        lines_tex = "\n".join(line + r"\par" for line in split_poem_body_lines(body_e))
         blocks.append(
             f"% tang-poem id={pid}\n"
             f"\\label{{tangpoem:{pid}}}\n"

@@ -13,7 +13,11 @@
 \newcommand{\tangpoemrubyfont}{\fontsize{9.1}{11}\selectfont}
 
 \newcommand{\tangpoemheading}[4]{%
-  \par\addvspace{3.25em}%
+  % If the page cannot hold this poem’s heading plus several body lines, break *before* the
+  % inter-poem skip (avoids a title marooned at the foot with the body on the next page).
+  \Needspace{22\baselineskip}%
+  % Use \vspace (not \addvspace) so this stacks with the \vspace after the previous body.
+  \par\nobreak\vspace{3.25em}%
   \begingroup
   \fontsize{13}{19.5}\selectfont
   \let\rubyfont\tangpoemrubyfont
@@ -23,24 +27,26 @@
   \vspace{0.35em}%
   {\centering\fontsize{15.6}{19}\selectfont\bfseries #3\par}%
   \nopagebreak
+  % Extra air between main title and author/genre (and their ruby).
+  \vspace{0.95em}%
   {\centering\fontsize{13}{17}\selectfont #2\quad{\fontsize{11.7}{14}\selectfont\textit{#4}}\par}%
-  \nopagebreak
-  \vspace{0.35em}%
   \endgroup
+  % Fixed, non-stretchy bridge into the body; \nobreak discourages a page break here.
+  \nobreak
+  \vspace{0.55em}%
 }
 
-% Body: centred lines; tight gap under this poem’s title (see heading above).
-% Large gap before the *next* poem remains: \addvspace after body + \addvspace in next heading.
+% Body: centred paragraphs without the \texttt{center} list (avoids extra trivlist glue).
+% After each poem: fixed \vspace stacks with the next heading’s \vspace (full inter-poem gap).
 \newcommand{\tangpoembody}[1]{%
   \begingroup
   \fontsize{13}{20}\selectfont
   \let\rubyfont\tangpoemrubyfont
+  \setlength{\parindent}{0pt}%
   \setlength{\parskip}{0.55em}%
-  \setlength{\topsep}{0pt}%
-  \setlength{\partopsep}{0pt}%
-  \begin{center}%
+  \centering
   #1%
-  \end{center}%
-  \par\addvspace{2.75em}%
   \endgroup
+  % #1 already ends with \par on the last line; avoid an extra empty paragraph here.
+  \par\nobreak\vspace{2.75em}%
 }

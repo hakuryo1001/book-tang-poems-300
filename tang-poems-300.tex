@@ -9,6 +9,9 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage{ctex}
+% Avoid \flushbottom stretching vertical glue (often looks like a random “hole”
+% between a poem’s title block and its body on short pages).
+\usepackage{needspace}
 
 \usepackage{fancyhdr}
 \pagestyle{fancy}
@@ -27,6 +30,7 @@
 
 % *-----------------------------------------------------------------------*
 \begin{document}
+\raggedbottom
 % to avoid overfull hbox
 \sloppy
 % % \jcz{} must be run so the document can process jyutcitzi 
