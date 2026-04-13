@@ -1,21 +1,38 @@
 % Tang anthology: one block per poem (ruby + Jyutcitzi in CSV-generated body).
 % Used by generated chapters/1-poems.tex
 % Poem blocks use ~1.3× the document body size (10pt → 13pt scale) for readability on A5.
+%
+% Each \tangpoemheading adds the poem title (argument #3, including \ruby markup) to the TOC as
+% a subsection entry. Typesetting uses \tangpoemtoctitle so gloss size matches the narrow TOC line.
 
 % Second argument of \ruby is Jyutcitzi PUA: render with \jcz inside the ruby size.
 \makeatletter
 \@ifundefined{origRuby}{}{%
   \renewcommand{\ruby}[2]{\origRuby{#1}{{\rubyfont\jcz{#2}}}}%
 }
+\@ifundefined{phantomsection}{\newcommand{\phantomsection}{}}{}%
 \makeatother
 
 % ~30% larger than default 10pt ruby glosses (was 7pt in fonts-and-ruby).
 \newcommand{\tangpoemrubyfont}{\fontsize{9.1}{11}\selectfont}
+% Slightly smaller glosses for the same \ruby commands when the title is set in the TOC.
+\newcommand{\tangpoemtocrubyfont}{\fontsize{7.8}{9}\selectfont}
+
+% Robust so title tokens survive the .toc write; \let\rubyfont inside matches body/Jyutcitzi setup.
+\DeclareRobustCommand{\tangpoemtoctitle}[1]{%
+  \begingroup
+  \normalsize\bfseries
+  \let\rubyfont\tangpoemtocrubyfont
+  #1%
+  \endgroup
+}
 
 \newcommand{\tangpoemheading}[4]{%
   % If the page cannot hold this poem’s heading plus several body lines, break *before* the
   % inter-poem skip (avoids a title marooned at the foot with the body on the next page).
   \Needspace{22\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{\tangpoemtoctitle{#3}}%
   % Use \vspace (not \addvspace) so this stacks with the \vspace after the previous body.
   \par\nobreak\vspace{3.25em}%
   \begingroup

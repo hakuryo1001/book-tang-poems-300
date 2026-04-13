@@ -23,11 +23,18 @@
 % * * * Now for the table of contents
 \renewcommand{\contentsname}{目錄} % Traditional Chinese characters for "Contents"
 \setcounter{secnumdepth}{0} % no numbering for sections 
+% Show \subsection lines added by \tangpoemheading (poem titles in the TOC).
+\setcounter{tocdepth}{2}
 % Increase chapter title size in TOC
 \usepackage{tocloft} % For customizing table of contents
 \renewcommand{\cftchapfont}{\Large\bfseries} % Large and bold chapter titles
 \renewcommand{\cftchappagefont}{\Large\bfseries} % Large and bold page numbers
 \renewcommand{\cftchapnumwidth}{3em} % Adjust the width for chapter numbers (increase the space)
+
+% Poem titles are recorded as \subsection in the TOC; lay them out like unnumbered chapters
+% (no extra left indent or number column).
+\setlength{\cftsubsecindent}{\cftchapindent}
+\setlength{\cftsubsecnumwidth}{0em}
 
 % Custom chapter numbering in the TOC with Soochow numerals
 \renewcommand{\cftchapleader}{\cftdotfill{\cftsecdotsep}} % Dotted line between chapter and page number
@@ -114,3 +121,8 @@
 
 % Command for centered asterisk separators
 \newcommand{\separator}{\begin{center}* * *\end{center}}
+
+% Poem headings / TOC helpers (\tangpoemtoctitle, etc.). Must load in the preamble so
+% \tableofcontents (before \input{chapters/1-poems.tex}) can read .toc lines that use them.
+\usepackage{needspace}% idempotent if already loaded by the root .tex file
+\input{styles/tang-poem-macros.tex}
