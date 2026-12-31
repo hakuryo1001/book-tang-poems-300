@@ -7,8 +7,8 @@
 % | Chinese and Soochow Numerals               |
 % *-----------------------------------------------------------------------*
 
-% Define Chinese numerals for numbers 1-99
-% 〇〡〢 〣 〤 〥 〦 〧 〨 〩 十 〹 〺 卅
+% Positional Soochow numerals, with Chinese numerals from the shared file.
+% 〇〡〢〣〤〥〦〧〨〩
 % Include the numerals file
 \input{styles/numerals.tex}
 \input{styles/idc.tex}
@@ -21,31 +21,38 @@
 % *-----------------------------------------------------------------------*
 
 % * * * Now for the table of contents
-\renewcommand{\contentsname}{目錄} % Traditional Chinese characters for "Contents"
-\setcounter{secnumdepth}{0} % no numbering for sections 
-% Show \subsection lines added by \tangpoemheading (poem titles in the TOC).
+\renewcommand{\contentsname}{目錄}
+\setcounter{secnumdepth}{0}
 \setcounter{tocdepth}{2}
-% Increase chapter title size in TOC
-\usepackage{tocloft} % For customizing table of contents
-\renewcommand{\cftchapfont}{\Large\bfseries} % Large and bold chapter titles
-\renewcommand{\cftchappagefont}{\Large\bfseries} % Large and bold page numbers
-\renewcommand{\cftchapnumwidth}{3em} % Adjust the width for chapter numbers (increase the space)
+\usepackage{tocloft}
+\renewcommand{\cftchapfont}{\Large\bfseries}
+\renewcommand{\cftchappagefont}{\normalsize}
+\renewcommand{\cftchapnumwidth}{3em}
+\renewcommand{\cftsubsecfont}{\fontsize{9.8}{15.2}\selectfont}
+\renewcommand{\cftsubsecpagefont}{\fontsize{9.8}{15.2}\selectfont}
 
-% Poem titles are recorded as \subsection in the TOC; lay them out like unnumbered chapters
-% (no extra left indent or number column).
-\setlength{\cftsubsecindent}{\cftchapindent}
+\setlength{\cftsubsecindent}{0em}
 \setlength{\cftsubsecnumwidth}{0em}
+\setlength{\cftbeforesecskip}{0.35em}
+\setlength{\cftbeforesubsecskip}{0.42em}
+\cftsetrmarg{7.2em}
 
-% Custom chapter numbering in the TOC with Soochow numerals
-\renewcommand{\cftchapleader}{\cftdotfill{\cftsecdotsep}} % Dotted line between chapter and page number
-\renewcommand{\cftchapaftersnum}{\quad} % Space between Soochow numeral and chapter title
+\renewcommand{\cftchapleader}{\hfill}
+\renewcommand{\cftsecleader}{\hfill}
+\renewcommand{\cftsubsecleader}{\hfill}
+\renewcommand{\cftchapaftersnum}{\quad}
 
-% Redefine how chapter numbers are displayed in the TOC using Soochow numerals
+\cftsetpnumwidth{6.4em}
+\renewcommand{\cftchapafterpnum}{}
+\renewcommand{\cftsubsecafterpnum}{}
 \makeatletter
-\renewcommand{\cftchapleader}{\cftdotfill{\cftsecdotsep}} % Dotted line between chapter and page number
-\renewcommand{\cftchapaftersnum}{\quad} % Space between Soochow numeral and chapter title
-% comment this out if you don't want to use the soochow numerlas
-\renewcommand{\numberline}[1]{\soochowNumeral{#1}\hspace{1em}} % Use Soochow numerals for TOC chapter numbers
+\renewcommand{\numberline}[1]{\tangpair{#1}\hspace{1em}}
+\renewcommand{\cftchapfillnum}[1]{%
+  {\cftchapleader}\nobreak
+  \makebox[6.4em][r]{\cftchappagefont\tangpair{#1}}\cftchapafterpnum\par}
+\renewcommand{\cftsubsecfillnum}[1]{%
+  {\cftsubsecleader}\nobreak
+  \makebox[6.4em][r]{\cftsubsecpagefont\tangpair{#1}}\cftsubsecafterpnum\par}
 \makeatother
 
 

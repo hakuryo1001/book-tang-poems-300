@@ -1,0 +1,14 @@
+\documentclass[a5paper,10pt]{book}
+\usepackage{ctex}
+\begin{document}
+\makeatletter
+\setbox0=\hbox{\fontsize{20}{20.6}\selectfont 樂}%
+\typeout{DIM honzi ht=\the\ht0 dp=\the\dp0 wd=\the\wd0}%
+\setbox0=\hbox{\fontsize{20}{20.6}\selectfont 一}%
+\typeout{DIM honzi2 ht=\the\ht0 dp=\the\dp0 wd=\the\wd0}%
+\setbox0=\hbox{\fontsize{20}{20.6}\selectfont 鬱}%
+\typeout{DIM honzi3 ht=\the\ht0 dp=\the\dp0 wd=\the\wd0}%
+\setbox0=\hbox{\fontsize{20}{20.6}\selectfont ，}%
+\typeout{DIM punct ht=\the\ht0 dp=\the\dp0 wd=\the\wd0}%
+\makeatother
+\end{document}

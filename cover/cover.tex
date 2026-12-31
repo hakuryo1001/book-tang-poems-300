@@ -1,131 +1,118 @@
-% =============================================================================
-% Outer cover template — KDP 6" x 9" paperback (standalone, do not \input)
-% Replicates dimensions of PAPERBACK_6.000x9.000_110_BW_WHITE_en_US template.
-% Compile with XeLaTeX. Works from template dir or project root:
-%   From template dir:  xelatex outer-cover-template.tex
-%   From project root:  xelatex -output-directory="cover-template 6x9 in/out" "cover-template 6x9 in/outer-cover-template.tex"
-% =============================================================================
-
-\documentclass[11pt]{article}
-
-% KDP template: "12.498" x 9.250" Overall Dimensions" (317.44mm x 234.95mm)
+% A5 front cover. Compile from cover/:
+%   xelatex -output-directory=out Tang-Poems.tex
+\documentclass{article}
 \usepackage[
-  paperwidth=12.498in,
-  paperheight=9.25in,
-  margin=0in,
-  headheight=0pt,
-  headsep=0pt,
-  footskip=0pt,
+  paperwidth=148mm,
+  paperheight=210mm,
+  margin=0mm,
 ]{geometry}
-
-% Cover-only preamble: fonts, \jcz, \ruby — no document class, no book-only stuff
-\usepackage{import}
-\subimport{}{cover-preamble.tex}
-
+\usepackage{fontspec}
+\usepackage{xeCJK}
 \usepackage{tikz}
 
-% -----------------------------------------------------------------------------
-% Dimensions (inches) — from KDP PAPERBACK_6.000x9.000_110_BW_WHITE_en_US.pdf
-% -----------------------------------------------------------------------------
-\newlength{\bleed}
-\setlength{\bleed}{0.125in}       % KDP bleed on all sides (red area = bleed)
+\IfFileExists{../../latex-jyutcitzi/load.tex}{%
+  \input{../../latex-jyutcitzi/load.tex}%
+}{%
+  \input{../latex-jyutcitzi/load.tex}%
+}
 
-\newlength{\trimwidth}
-\setlength{\trimwidth}{6in}       % trim size width per panel (152.40mm)
+\setCJKmainfont{BabelStone Han}
+\setmainfont{Cormorant Garamond}[
+  ItalicFont = Cormorant Garamond Italic,
+  BoldFont = Cormorant Garamond Bold,
+  Ligatures = TeX,
+]
+\setsansfont{Cormorant Garamond}[
+  ItalicFont = Cormorant Garamond Italic,
+  BoldFont = Cormorant Garamond Bold,
+]
+\setmonofont{Cormorant Garamond}
 
-\newlength{\trimheight}
-\setlength{\trimheight}{9in}      % trim size height (228.60mm)
-
-\newlength{\spinewidth}
-\setlength{\spinewidth}{0.248in}  % KDP: "0.248" Spine Width" for 110 pp white (6.29mm)
-
-\newlength{\safemargin}
-\setlength{\safemargin}{0.125in} % inner margin inside trim: keep text/logos inside live area (inner pink band)
-
-% Derived: total width = left bleed + back + spine + front + right bleed
-%          = 0.125 + 6 + 0.248 + 6 + 0.125 = 12.498 in
-% Total height = 9 + 0.125 + 0.125 = 9.25 in
-% Spine fold: blue dashed in KDP; front trim starts at 6.125 + 0.248 = 6.373 in
+\definecolor{covercream}{HTML}{F6F1E4}
+\definecolor{coversage}{HTML}{6F8174}
+\definecolor{coverpeach}{HTML}{E8B49A}
+\definecolor{coverteal}{HTML}{2F6F82}
+\definecolor{coverink}{HTML}{1C1916}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
+\newcommand{\covercell}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+    \draw[coversage, line width=0.55pt] (0,0) rectangle (10,10);
+    \draw[coversage, line width=0.65pt]
+      (5,7.7)
+      .. controls (5.85,6.8) and (6.8,5.85) .. (7.7,5)
+      .. controls (6.8,4.15) and (5.85,3.2) .. (5,2.3)
+      .. controls (4.15,3.2) and (3.2,4.15) .. (2.3,5)
+      .. controls (3.2,5.85) and (4.15,6.8) .. cycle;
+    \fill[coverpeach] (5,5) circle (0.45);
+  \end{tikzpicture}%
+}
+
+\newcommand{\coverquatrefoil}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round,scale=#1]
+    \draw[coverteal, line width=0.9pt] (0,4.6) circle (4.3);
+    \draw[coverteal, line width=0.9pt] (4.6,0) circle (4.3);
+    \draw[coverteal, line width=0.9pt] (0,-4.6) circle (4.3);
+    \draw[coverteal, line width=0.9pt] (-4.6,0) circle (4.3);
+    \fill[covercream] (0,0) circle (2.15);
+    \draw[coverteal, line width=0.7pt] (0,0) circle (2.15);
+    \fill[coverpeach] (0,0) circle (0.7);
+  \end{tikzpicture}%
+}
+
 \begin{document}
 \jcz{}
-\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[covercream] (current page.south west) rectangle (current page.north east);
+  \foreach \x in {0,1,...,13} {
+    \node[inner sep=0pt, anchor=south west]
+      at ([xshift=4mm+\x*10mm, yshift=5mm]current page.south west) {\covercell};
+    \node[inner sep=0pt, anchor=north west]
+      at ([xshift=4mm+\x*10mm, yshift=-5mm]current page.north west) {\covercell};
+  }
+  \foreach \y in {1,2,...,18} {
+    \node[inner sep=0pt, anchor=south west]
+      at ([xshift=4mm, yshift=5mm+\y*10mm]current page.south west) {\covercell};
+    \node[inner sep=0pt, anchor=south east]
+      at ([xshift=-4mm, yshift=5mm+\y*10mm]current page.south east) {\covercell};
+  }
+  \node[coverink] at ([yshift=-24mm]current page.north)
+    {\fontsize{11}{14}\selectfont\addfontfeatures{LetterSpace=12}THREE HUNDRED};
+  \node[coverink] at ([yshift=-34mm]current page.north)
+    {\bfseries\fontsize{28}{32}\selectfont Tang Poems};
 
+  \node at ([xshift=-42mm,yshift=22mm]current page.center) {\coverquatrefoil{0.92}};
+  \node at ([xshift=-42mm,yshift=-16mm]current page.center) {\coverquatrefoil{0.92}};
+  \node at ([xshift=42mm,yshift=22mm]current page.center) {\coverquatrefoil{0.92}};
+  \node at ([xshift=42mm,yshift=-16mm]current page.center) {\coverquatrefoil{0.92}};
 
-% Full-page cover: 12.498in x 9.25in (KDP overall dimensions)
-\begin{tikzpicture}[
-  x=1in,
-  y=1in,
-  every node/.style={inner sep=0pt, outer sep=0pt},
-]
-  \useasboundingbox (0,0) rectangle (12.498,9.25);
+  \draw[coversage, line width=0.9pt]
+    ([xshift=-15mm,yshift=-34mm]current page.center) rectangle
+    ([xshift=15mm,yshift=42mm]current page.center);
+  \draw[coverteal, line width=0.55pt]
+    ([xshift=-13.4mm,yshift=-32.4mm]current page.center) rectangle
+    ([xshift=13.4mm,yshift=40.4mm]current page.center);
 
-  % % --- Panels (left to right: back cover | spine | front cover) ---
-  % % X: [0, 0.125) bleed | [0.125, 6.125) back trim | [6.125, 6.373) spine | [6.373, 12.373) front trim | [12.373, 12.498) bleed
-  % % Y: [0, 0.125) bleed | [0.125, 9.125) trim | [9.125, 9.25) bleed
+  \node[coverink] at ([yshift=32mm]current page.center) {\fontsize{24}{28}\selectfont 唐};
+  \node[coverink] at ([yshift=17mm]current page.center) {\fontsize{24}{28}\selectfont 詩};
+  \node[coverink] at ([yshift=2mm]current page.center) {\fontsize{24}{28}\selectfont 三};
+  \node[coverink] at ([yshift=-13mm]current page.center) {\fontsize{24}{28}\selectfont 百};
+  \node[coverink] at ([yshift=-28mm]current page.center) {\fontsize{24}{28}\selectfont 首};
 
-  % % 1) Red area = Out of Live/Bleed (full page)
-  % \fill[color=magenta!30] (0,0) rectangle (12.498,9.25);
+  \node[coverink] at ([xshift=-42mm,yshift=8mm]current page.center) {\fontsize{13}{15}\selectfont\jc{􋊫゙}};
+  \node[coverink] at ([xshift=-42mm,yshift=-2mm]current page.center) {\fontsize{13}{15}\selectfont\jc{􋈢̀}};
+  \node[coverink] at ([xshift=42mm,yshift=8mm]current page.center) {\fontsize{13}{15}\selectfont\jc{􋅄̈}};
+  \node[coverink] at ([xshift=42mm,yshift=-2mm]current page.center) {\fontsize{13}{15}\selectfont\jc{􋉕̕}};
 
-  % % 2) Inside trim: inner pink band (safe margin); then white = Live Area
-  % \fill[magenta!12] (0.125,0.125) rectangle (6.125,9.125);
-  % \fill[white] (0.25,0.25) rectangle (6,9);
-  % \fill[magenta!12] (6.125,0.125) rectangle (6.373,9.125);
-  % \fill[magenta!12] (6.373,0.125) rectangle (12.373,9.125);
-  % \fill[white] (6.498,0.25) rectangle (12.248,9);
-
-  % % 3) Outer edge of bleed
-  % \draw[line width=2pt, black] (0,0) rectangle (12.498,9.25);
-
-  % % 4) Trim lines
-  % \draw[line width=1.2pt, black] (0.125,0.125) rectangle (6.125,9.125);
-  % \draw[line width=1.2pt, black] (6.125,0.125) rectangle (6.373,9.125);
-  % \draw[line width=1.2pt, black] (6.373,0.125) rectangle (12.373,9.125);
-
-  % % 5) Spine fold lines
-  % \draw[line width=1.5pt, black] (6.125,0) -- (6.125,9.25);
-  % \draw[line width=1.5pt, black] (6.373,0) -- (6.373,9.25);
-
-  % 6) Back: Kowloon Publishing logo and name; sample Jyutcitzi (ruby).
-  \node[anchor=center, inner sep=0] at (3.125,6.5) {\includegraphics[width=1.25in]{../pics/kowloon-publishing-logo.jpg}};
-  \node[anchor=center, align=center, font=\Large\bfseries] at (3.125,5.5) {Kowloon Publishing};
-  \node[anchor=center, align=center, font=\Large\bfseries] at (3.125,5.3) {九龍印書館};
-  
-  
-
-  % \node[anchor=center, align=center, font=\Large\bfseries] at (9.373,6.5) {English: God of Cookery};
-  % \node[anchor=center, align=center, font=\Large\bfseries] at (9.373,5.2) {Chinese: 食神};
-  % \node[anchor=center, align=center, font=\Large\bfseries] at (9.373,4.2) {\jc{􋊫}\jc{􋈢}\jc{􋇣}: \jc{􋉜}\jc{􋉇}};
-  % \node[anchor=center, align=center, font=\Large] at (9.373,3.8) {\ruby{咩}{\jc{􋂄̕}}\ruby{話}{\jc{􋐂゙}}？\ruby{啊}{\jc{􍍕̀}}？\ruby{好}{\jc{􋍃́}}\ruby{野}{\jc{􋊅̋}}！};
-
-  % 7) Spine: title vertically stacked, top to bottom (y descends) — 12 glyphs, 0.25 spacing
-  % 唐詩三百首
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,6.0) {唐};
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,5.75) {詩};
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,5.5) {三};
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,5.25) {百};
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,5.0) {首};
-
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,4.25) {\jcz{}\jc{􋊫}};
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,4.0) {\jcz{}\jc{􋈢}};
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,3.75) {\jcz{}\jc{􋇣}};
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,3.5) {註};
-  \node[anchor=center, font=\scriptsize\sffamily, black, align=center] at (6.249,3.25) {音};
-
-
-
-  % Cover art: centered on front panel
-  \node[anchor=center, inner sep=0] at (9.373,5) {\includegraphics[width=4in]{../pics/lawyer-lawyer-bw-final.jpg}};
-
-  % Title line below image (front panel): 食神劇本全文 + Jyutcitzi + 註音
-  \node[anchor=center, font=\Large\bfseries, black, align=center] at (9.373,1.5) {\jcz{}唐詩三百首全文本};
-  
-
-  % 8) Bleed reminder
-  % \node[anchor=south, font=\tiny\sffamily, gray] at (6.249,0.06) {Bleed 0.125'' | Trim 6''$\times$9'' | Spine 0.248'' (110 pp)};
+  \node[coverink] at ([yshift=38mm]current page.south)
+    {\itshape\fontsize{12}{15}\selectfont Cantonese Readings \& English Translations};
+  \node at ([yshift=30.5mm]current page.south) {\coverquatrefoil{0.28}};
+  \node[coverink] at ([yshift=23.5mm]current page.south)
+    {\fontsize{10}{13}\selectfont\addfontfeatures{LetterSpace=10}KOWLOON PUBLISHING};
+  \node[coverink] at ([yshift=18.2mm]current page.south)
+    {\fontsize{11}{13}\selectfont 九龍印書館};
 \end{tikzpicture}
-
+\null
 \end{document}

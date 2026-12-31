@@ -1,1 +1,118 @@
+% Shared file still supplies \chinesenumeral. Soochow below is positional.
 \input{submodules/latex-ideographic-description-character/styles/numerals.tex}
+
+% Canonical Soochow / Suzhou numerals are positional and written left to
+% right. Places are 〇〡〢〣〤〥〦〧〨〩. 1, 2 and 3 are bars, so when they
+% stand next to each other the next one is written 一二三, then the
+% following bar is vertical again: 21 is 〢一, 213 is 〢一〣.
+% Zero places are written, so 10 is 〡〇 and 100 is 〡〇〇.
+% Places are taken by truncated division. \numexpr rounds, so 19/10
+% would otherwise become 2.
+
+\newcount\soochowncnt
+\newcount\soochowtmpcnt
+
+\newcommand{\soochowposbar}[1]{%
+  \ifcase#1\or 〡\or 〢\or 〣\fi
+}
+\newcommand{\soochowposhan}[1]{%
+  \ifcase#1\or 一\or 二\or 三\fi
+}
+\newcommand{\soochowposother}[1]{%
+  \ifcase#1 〇\or\or\or\or 〤\or 〥\or 〦\or 〧\or 〨\or 〩\fi
+}
+
+% #1 digit, #2 previous glyph was a vertical 〡/〢/〣 bar (0 or 1)
+\newcommand{\soochowemitdigit}[2]{%
+  \ifnum#1=0
+    〇%
+  \else
+    \ifnum#1<4
+      \ifnum#2=1
+        \soochowposhan{#1}%
+      \else
+        \soochowposbar{#1}%
+      \fi
+    \else
+      \soochowposother{#1}%
+    \fi
+  \fi
+}
+
+% After a vertical bar, the next 1/2/3 is written 一二三.
+% After 一二三, 〇, or 4-9, the next 1/2/3 is a vertical bar again.
+\newcommand{\soochownextbarflag}[2]{%
+  \ifnum#1>0
+    \ifnum#1<4
+      \ifnum#2=1
+        0%
+      \else
+        1%
+      \fi
+    \else
+      0%
+    \fi
+  \else
+    0%
+  \fi
+}
+
+\newcommand{\soochowstoredigits}[1]{%
+  \soochowncnt=\numexpr#1\relax
+  \soochowtmpcnt=\soochowncnt
+  \divide\soochowtmpcnt by 1000
+  \edef\soochowdigitk{\the\soochowtmpcnt}%
+  \soochowtmpcnt=\soochowncnt
+  \divide\soochowtmpcnt by 100
+  \edef\soochowdigith{\the\numexpr\soochowtmpcnt-(\soochowdigitk*10)\relax}%
+  \soochowtmpcnt=\soochowncnt
+  \divide\soochowtmpcnt by 10
+  \edef\soochowdigitt{\the\numexpr\soochowtmpcnt-(\soochowdigith*10)-(\soochowdigitk*100)\relax}%
+  \edef\soochowdigito{\the\numexpr\soochowncnt-(\soochowdigitt*10)-(\soochowdigith*100)-(\soochowdigitk*1000)\relax}%
+}
+
+\newcommand{\soochowpostone}{%
+  \soochowemitdigit{\soochowdigito}{0}%
+}
+
+\newcommand{\soochowposttwo}{%
+  \soochowemitdigit{\soochowdigitt}{0}%
+  \soochowemitdigit{\soochowdigito}{\soochownextbarflag{\soochowdigitt}{0}}%
+}
+
+\newcommand{\soochowpostthree}{%
+  \soochowemitdigit{\soochowdigith}{0}%
+  \soochowemitdigit{\soochowdigitt}{\soochownextbarflag{\soochowdigith}{0}}%
+  \soochowemitdigit{\soochowdigito}{%
+    \soochownextbarflag{\soochowdigitt}{\soochownextbarflag{\soochowdigith}{0}}}%
+}
+
+\newcommand{\soochowpostfour}{%
+  \soochowemitdigit{\soochowdigitk}{0}%
+  \soochowemitdigit{\soochowdigith}{\soochownextbarflag{\soochowdigitk}{0}}%
+  \soochowemitdigit{\soochowdigitt}{%
+    \soochownextbarflag{\soochowdigith}{\soochownextbarflag{\soochowdigitk}{0}}}%
+  \soochowemitdigit{\soochowdigito}{%
+    \soochownextbarflag{\soochowdigitt}{%
+      \soochownextbarflag{\soochowdigith}{\soochownextbarflag{\soochowdigitk}{0}}}}%
+}
+
+\let\soochowNumeral\relax
+\DeclareRobustCommand{\soochowNumeral}[1]{%
+  \begingroup
+  \soochowstoredigits{#1}%
+  \ifnum\soochowncnt<10
+    \soochowpostone
+  \else
+    \ifnum\soochowncnt<100
+      \soochowposttwo
+    \else
+      \ifnum\soochowncnt<1000
+        \soochowpostthree
+      \else
+        \soochowpostfour
+      \fi
+    \fi
+  \fi
+  \endgroup
+}

@@ -1,0 +1,118 @@
+% A5 front cover. Compile from cover/:
+%   xelatex -output-directory=out Tang-Poems.tex
+\documentclass{article}
+\usepackage[
+  paperwidth=148mm,
+  paperheight=210mm,
+  margin=0mm,
+]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{tikz}
+
+\IfFileExists{../../latex-jyutcitzi/load.tex}{%
+  \input{../../latex-jyutcitzi/load.tex}%
+}{%
+  \input{../latex-jyutcitzi/load.tex}%
+}
+
+\setCJKmainfont{BabelStone Han}
+\setmainfont{Cormorant Garamond}[
+  ItalicFont = Cormorant Garamond Italic,
+  BoldFont = Cormorant Garamond Bold,
+  Ligatures = TeX,
+]
+\setsansfont{Cormorant Garamond}[
+  ItalicFont = Cormorant Garamond Italic,
+  BoldFont = Cormorant Garamond Bold,
+]
+\setmonofont{Cormorant Garamond}
+
+\definecolor{covercream}{HTML}{F6F1E4}
+\definecolor{coversage}{HTML}{6F8174}
+\definecolor{coverpeach}{HTML}{E8B49A}
+\definecolor{coverteal}{HTML}{2F6F82}
+\definecolor{coverink}{HTML}{1C1916}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\newcommand{\covercell}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+    \draw[coversage, line width=0.55pt] (0,0) rectangle (10,10);
+    \draw[coversage, line width=0.65pt]
+      (5,7.7)
+      .. controls (5.85,6.8) and (6.8,5.85) .. (7.7,5)
+      .. controls (6.8,4.15) and (5.85,3.2) .. (5,2.3)
+      .. controls (4.15,3.2) and (3.2,4.15) .. (2.3,5)
+      .. controls (3.2,5.85) and (4.15,6.8) .. cycle;
+    \fill[coverpeach] (5,5) circle (0.45);
+  \end{tikzpicture}%
+}
+
+\newcommand{\coverquatrefoil}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round,scale=#1]
+    \draw[coverteal, line width=0.9pt] (0,4.6) circle (4.3);
+    \draw[coverteal, line width=0.9pt] (4.6,0) circle (4.3);
+    \draw[coverteal, line width=0.9pt] (0,-4.6) circle (4.3);
+    \draw[coverteal, line width=0.9pt] (-4.6,0) circle (4.3);
+    \fill[covercream] (0,0) circle (2.15);
+    \draw[coverteal, line width=0.7pt] (0,0) circle (2.15);
+    \fill[coverpeach] (0,0) circle (0.7);
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\jcz{}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[covercream] (current page.south west) rectangle (current page.north east);
+  \foreach \x in {0,1,...,13} {
+    \node[inner sep=0pt, anchor=south west]
+      at ([xshift=4mm+\x*10mm, yshift=5mm]current page.south west) {\covercell};
+    \node[inner sep=0pt, anchor=north west]
+      at ([xshift=4mm+\x*10mm, yshift=-5mm]current page.north west) {\covercell};
+  }
+  \foreach \y in {1,2,...,18} {
+    \node[inner sep=0pt, anchor=south west]
+      at ([xshift=4mm, yshift=5mm+\y*10mm]current page.south west) {\covercell};
+    \node[inner sep=0pt, anchor=south east]
+      at ([xshift=-4mm, yshift=5mm+\y*10mm]current page.south east) {\covercell};
+  }
+  \node[coverink] at ([yshift=-24mm]current page.north)
+    {\fontsize{11}{14}\selectfont\addfontfeatures{LetterSpace=12}THREE HUNDRED};
+  \node[coverink] at ([yshift=-34mm]current page.north)
+    {\bfseries\fontsize{28}{32}\selectfont Tang Poems};
+
+  \node at ([xshift=-42mm,yshift=22mm]current page.center) {\coverquatrefoil{0.92}};
+  \node at ([xshift=-42mm,yshift=-16mm]current page.center) {\coverquatrefoil{0.92}};
+  \node at ([xshift=42mm,yshift=22mm]current page.center) {\coverquatrefoil{0.92}};
+  \node at ([xshift=42mm,yshift=-16mm]current page.center) {\coverquatrefoil{0.92}};
+
+  \draw[coversage, line width=0.9pt]
+    ([xshift=-15mm,yshift=-34mm]current page.center) rectangle
+    ([xshift=15mm,yshift=42mm]current page.center);
+  \draw[coverteal, line width=0.55pt]
+    ([xshift=-13.4mm,yshift=-32.4mm]current page.center) rectangle
+    ([xshift=13.4mm,yshift=40.4mm]current page.center);
+
+  \node[coverink] at ([yshift=32mm]current page.center) {\fontsize{24}{28}\selectfont 唐};
+  \node[coverink] at ([yshift=17mm]current page.center) {\fontsize{24}{28}\selectfont 詩};
+  \node[coverink] at ([yshift=2mm]current page.center) {\fontsize{24}{28}\selectfont 三};
+  \node[coverink] at ([yshift=-13mm]current page.center) {\fontsize{24}{28}\selectfont 百};
+  \node[coverink] at ([yshift=-28mm]current page.center) {\fontsize{24}{28}\selectfont 首};
+
+  \node[coverink] at ([xshift=-42mm,yshift=8mm]current page.center) {\fontsize{13}{15}\selectfont\jc{􋊫゙}};
+  \node[coverink] at ([xshift=-42mm,yshift=-2mm]current page.center) {\fontsize{13}{15}\selectfont\jc{􋈢̀}};
+  \node[coverink] at ([xshift=42mm,yshift=8mm]current page.center) {\fontsize{13}{15}\selectfont\jc{􋅄̈}};
+  \node[coverink] at ([xshift=42mm,yshift=-2mm]current page.center) {\fontsize{13}{15}\selectfont\jc{􋉕̕}};
+
+  \node[coverink] at ([yshift=38mm]current page.south)
+    {\itshape\fontsize{12}{15}\selectfont Cantonese Readings \& English Translations};
+  \node at ([yshift=30.5mm]current page.south) {\coverquatrefoil{0.28}};
+  \node[coverink] at ([yshift=23.5mm]current page.south)
+    {\fontsize{10}{13}\selectfont\addfontfeatures{LetterSpace=10}KOWLOON PUBLISHING};
+  \node[coverink] at ([yshift=18.2mm]current page.south)
+    {\fontsize{11}{13}\selectfont 九龍印書館};
+\end{tikzpicture}
+\null
+\end{document}

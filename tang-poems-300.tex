@@ -1,88 +1,84 @@
-\documentclass[a5paper, 10pt, openany]{book} % A5 paper size
+\documentclass[a5paper, 10pt, openany]{book}
 
-% \usepackage[paperwidth=148mm, paperheight=210mm, top=1.27cm, bottom=1.27cm, inner=1.9cm, outer=1.27cm, headsep=1.5cm, footskip=1.75cm]{geometry} % Custom dimensions and margins
-% Adjusted margins to ensure space for page numbers
-\usepackage[paperwidth=148mm, paperheight=210mm, 
-         top=1.27cm, bottom=2.5cm, inner=2.2cm, outer=1.27cm, 
-         headsep=1.5cm, footskip=1.5cm]{geometry}
-
+\usepackage[paperwidth=148mm, paperheight=210mm,
+         top=16mm, bottom=14mm, inner=24mm, outer=14mm,
+         headheight=16pt, headsep=3.2mm, footskip=8mm]{geometry}
 
 \usepackage[utf8]{inputenc}
 \usepackage{ctex}
-% Avoid \flushbottom stretching vertical glue (often looks like a random “hole”
-% between a poem’s title block and its body on short pages).
 \usepackage{needspace}
+\usepackage{tikz}
+\usepackage{xcolor}
 
 \usepackage{fancyhdr}
 \pagestyle{fancy}
-\fancyhf{} % Clear all header and footer fields
-% \fancyfoot[C]{\thepage} % Center the page number at the bottom
-% Define left and right page numbering
-\fancyfoot[LE]{\thepage} % Left side for even pages
-\fancyfoot[RO]{\thepage} % Right side for odd pages
-% Ensure the chapter pages (plain style) also have this layout
+\fancyhf{}
+\fancyfoot[LE,RO]{\tangengfont\fontsize{9.5}{12}\selectfont\tangfolio}
+\fancyfoot[LO,RE]{\tangengfont\fontsize{9}{11}\selectfont\addfontfeatures{LetterSpace=8}KOWLOON}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
 \makeatletter
 \let\ps@plain\ps@fancy
 \makeatother
 
 \input{preamble/main.tex}
 
+% Latin faces for this book only. Shared preamble/fonts-and-ruby.tex stays unchanged.
+\setmainfont{Cormorant Garamond}[
+  ItalicFont = Cormorant Garamond Italic,
+  BoldFont = Cormorant Garamond Bold,
+  Ligatures = TeX,
+]
+\setsansfont{Cormorant Garamond}[
+  ItalicFont = Cormorant Garamond Italic,
+  BoldFont = Cormorant Garamond Bold,
+  Ligatures = TeX,
+]
+\setmonofont{Cormorant Garamond}[
+  ItalicFont = Cormorant Garamond Italic,
+  BoldFont = Cormorant Garamond Bold,
+  Ligatures = TeX,
+]
+\newfontfamily{\tangengfont}{Cormorant Garamond}[
+  ItalicFont = Cormorant Garamond Italic,
+  BoldFont = Cormorant Garamond Bold,
+  Ligatures = TeX,
+]
+\newfontfamily{\tangjpfont}{CormorantGaramond-Light.ttf}[
+  Ligatures = TeX,
+  Numbers = Lining,
+]
+\newfontfamily{\tangdisplayfont}{Cormorant Garamond}[
+  BoldFont = Cormorant Garamond Bold,
+  Ligatures = TeX,
+]
 
-% *-----------------------------------------------------------------------*
+\fancypagestyle{tangplain}{%
+  \fancyhf{}%
+  \fancyfoot[LE,RO]{\tangengfont\fontsize{9.5}{12}\selectfont\tangfolio}%
+  \fancyfoot[LO,RE]{\tangengfont\fontsize{9}{11}\selectfont\addfontfeatures{LetterSpace=8}KOWLOON}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
 \begin{document}
 \raggedbottom
-% to avoid overfull hbox
 \sloppy
-% % \jcz{} must be run so the document can process jyutcitzi 
 \jcz{}
-
-
-
-
 
 \input{chapters/0-inner-cover.tex}
 
-% % \jczSourceHan{}
-\newpage
-\thispagestyle{empty}
-\mbox{}
-\newpage
-\thispagestyle{empty}
-\mbox{}
 \newpage
 \thispagestyle{empty}
 \mbox{}
 
-
+\pagestyle{tangplain}
 \tableofcontents
 
+\newpage
+\input{chapters/0-reading-key.tex}
 
 \newpage
-\thispagestyle{empty}
-\mbox{}
-
-% \input{chapters/1-characters.tex}
-
-\newpage
-\thispagestyle{empty}
-\mbox{}
-
-
+\pagestyle{fancy}
 \input{chapters/1-poems.tex}
-
-
-\printindex % Print the index
-% Empty pages at the back
-\newpage
-\thispagestyle{empty}
-\mbox{}
-\newpage
-\thispagestyle{empty}
-\mbox{}
-\newpage
-\thispagestyle{empty}
-\mbox{}
-
-
 
 \end{document}
